@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EcomGuru – E-Commerce Growth Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --black: #f0f4fb;
+    --surface: #e8eef8;
+    --surface2: #dce5f4;
+    --gold: #2563eb;
+    --gold2: #3b82f6;
+    --gold-light: #93c5fd;
+    --white: #1a2540;
+    --muted: #5a6b8a;
+    --accent: #0ea5e9;
+    --border: rgba(37,99,235,0.18);
+
+    /* Blue tones */
+    --royal: #1d4ed8;
+    --royal-mid: #2563eb;
+    --royal-light: #60a5fa;
+    --jewel: #e0e9f8;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #ffffff;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(37,99,235,0.08) 0%, transparent 60%);
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 48px;
+    border-bottom: 1px solid rgba(37,99,235,0.12);
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    color: var(--white);
+  }
+  .logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  .nav-cta {
+    background: var(--gold);
+    color: #ffffff !important;
+    padding: 10px 22px;
+    border-radius: 2px;
+    font-weight: 700 !important;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--royal) !important; color: #ffffff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 140px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 75% 40%, rgba(37,99,235,0.1) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 60% at 10% 80%, rgba(14,165,233,0.07) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 90%, rgba(96,165,250,0.06) 0%, transparent 60%);
+  }
+
+  .hero-grid-lines {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 800px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(37,99,235,0.3);
+    background: rgba(37,99,235,0.08);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--royal);
+    margin-bottom: 32px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(37,99,235,0.5);
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 120px);
+    line-height: 0.95;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-headline .gold { color: var(--gold); }
+  .hero-headline .stroke {
+    -webkit-text-stroke: 2px var(--gold);
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin-top: 28px;
+    font-size: 18px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 520px;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    margin-top: 44px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--gold);
+    color: #ffffff;
+    padding: 16px 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.25);
+  }
+  .btn-primary:hover { background: var(--royal); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,99,235,0.35); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1.5px solid rgba(37,99,235,0.3);
+    color: var(--gold);
+    padding: 16px 32px;
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 2px;
+    text-decoration: none;
+    transition: all 0.2s;
+    background: rgba(37,99,235,0.04);
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(37,99,235,0.1); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 72px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+    font-weight: 300;
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 480px;
+    height: 480px;
+    animation: fadeIn 1s 0.5s ease both;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    padding: 18px 0;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 25s linear infinite;
+  }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 40px;
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .marquee-dot {
+    width: 5px; height: 5px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 48px; }
+
+  .section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  /* ── SERVICES ── */
+  .services { background: var(--surface); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 64px;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  .services-desc {
+    max-width: 360px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+
+  .service-card {
+    background: var(--surface2);
+    padding: 44px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--royal-light), transparent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s;
+  }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-card:hover { background: #d4e2f8; }
+
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .service-num {
+    position: absolute;
+    top: 24px; right: 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: rgba(37,99,235,0.08);
+    line-height: 1;
+    transition: color 0.3s;
+  }
+  .service-card:hover .service-num { color: rgba(37,99,235,0.15); }
+
+  .service-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── CASE STUDY ── */
+  .case-study {
+    background: #ffffff;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .case-study::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse 55% 80% at 85% 50%, rgba(37,99,235,0.07) 0%, transparent 65%);
+  }
+
+  .case-inner {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .case-tag {
+    display: inline-block;
+    background: rgba(37,99,235,0.1);
+    color: var(--royal);
+    border: 1px solid rgba(37,99,235,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .case-brand {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 64px);
+    letter-spacing: 1px;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .case-url {
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 28px;
+    display: block;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+  .case-url:hover { opacity: 0.7; }
+
+  .case-body {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 15px;
+    font-weight: 300;
+    margin-bottom: 40px;
+  }
+
+  .case-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .metric-box {
+    border: 1px solid rgba(37,99,235,0.2);
+    background: rgba(37,99,235,0.06);
+    padding: 24px 20px;
+    border-radius: 4px;
+  }
+  .metric-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .metric-unit { font-size: 18px; color: var(--gold2); }
+  .metric-lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-weight: 300;
+  }
+
+  .case-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .case-visual-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: border-color 0.2s;
+  }
+  .case-visual-card:hover { border-color: var(--gold); }
+
+  .cvc-icon {
+    width: 48px; height: 48px;
+    background: rgba(37,99,235,0.1);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .cvc-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .cvc-sub {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* ── PROCESS ── */
+  .process { background: var(--surface); }
+
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 64px;
+  }
+
+  .step {
+    background: var(--surface2);
+    padding: 40px 28px;
+    position: relative;
+  }
+
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 0.9;
+    color: rgba(37,99,235,0.12);
+    margin-bottom: 20px;
+  }
+
+  .step-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .step-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .step::after {
+    content: '→';
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--gold);
+    font-size: 24px;
+    z-index: 2;
+  }
+  .step:last-child::after { display: none; }
+
+  /* ── WHY US ── */
+  .why-us { background: #ffffff; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 64px;
+  }
+
+  .why-list { display: flex; flex-direction: column; gap: 32px; }
+
+  .why-item {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding-bottom: 32px;
+    border-bottom: 1px solid var(--border);
+  }
+  .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .why-icon {
+    width: 44px; height: 44px;
+    background: rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.25);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .why-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .why-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .why-visual {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .why-visual::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at center, rgba(37,99,235,0.08) 0%, transparent 60%);
+  }
+
+  .why-big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 130px;
+    color: var(--gold);
+    line-height: 0.9;
+    position: relative;
+  }
+
+  .why-big-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .why-divider {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--royal-light), var(--gold), transparent);
+    margin: 20px auto;
+    position: relative;
+  }
+
+  .why-tagline {
+    font-size: 15px;
+    color: var(--white);
+    line-height: 1.6;
+    position: relative;
+  }
+
+  /* ── CTA ── */
+  .cta-section {
+    background: linear-gradient(135deg, #e8eef8 0%, #dce8f8 50%, #d0e2fa 100%);
+    border-top: 1px solid rgba(37,99,235,0.15);
+    border-bottom: 1px solid rgba(37,99,235,0.15);
+    text-align: center;
+    padding: 100px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px; height: 350px;
+    background: radial-gradient(ellipse, rgba(37,99,235,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 88px);
+    letter-spacing: 2px;
+    line-height: 1;
+    position: relative;
+  }
+  .cta-title .gold { color: var(--gold); }
+
+  .cta-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin: 20px auto 44px;
+    max-width: 500px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-contacts {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 1.5px solid rgba(37,99,235,0.25);
+    padding: 14px 28px;
+    border-radius: 100px;
+    font-size: 15px;
+    color: var(--white);
+    text-decoration: none;
+    transition: all 0.2s;
+    font-weight: 500;
+    box-shadow: 0 2px 12px rgba(37,99,235,0.1);
+  }
+  .contact-pill:hover { border-color: var(--gold); color: var(--gold); box-shadow: 0 4px 20px rgba(37,99,235,0.2); }
+  .contact-pill span { font-size: 18px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--surface);
+    padding: 60px 48px 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 40px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand { max-width: 320px; }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .footer-logo span { color: var(--gold); }
+
+  .footer-tagline {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .footer-links h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+  }
+
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-links a {
+    font-size: 14px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .footer-exp {
+    font-family: 'Syne', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes spin-slow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes pulse-ring {
+    0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37,99,235,0.4); }
+    70%  { transform: scale(1);    box-shadow: 0 0 0 20px rgba(37,99,235,0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(37,99,235,0); }
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 18px 24px; }
+    .nav-links { display: none; }
+    .hero { padding: 120px 24px 60px; }
+    .hero-visual { display: none; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    section { padding: 72px 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .case-inner { grid-template-columns: 1fr; gap: 48px; }
+    .case-metrics { grid-template-columns: repeat(3, 1fr); }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+    .step::after { display: none; }
+    .why-grid { grid-template-columns: 1fr; gap: 48px; }
+    .footer-inner { flex-direction: column; }
+    .cta-section { padding: 72px 24px; }
+    .services-header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Ecom<span>Guru</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#case-study">Results</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get Started</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-content">
+    <div class="hero-badge">9 Years of E-Commerce Excellence</div>
+    <h1 class="hero-headline">
+      WE SCALE<br/>
+      <span class="gold">YOUR</span><br/>
+      <span class="stroke">ECOMMERCE</span>
+    </h1>
+    <p class="hero-sub">
+      From Shopify setup to marketplace dominance — we handle everything so you can focus on growing your brand.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Your Project ↗</a>
+      <a href="#case-study" class="btn-ghost">See Our Work</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">9+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">300+</div>
+        <div class="stat-label">Daily Orders Managed</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">Brands Launched</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative SVG -->
+  <div class="hero-visual" aria-hidden="true">
+    <svg viewBox="0 0 480 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="240" cy="240" r="200" stroke="rgba(37,99,235,0.15)" stroke-width="1"/>
+      <circle cx="240" cy="240" r="160" stroke="rgba(37,99,235,0.1)" stroke-width="1"/>
+      <circle cx="240" cy="240" r="120" stroke="rgba(37,99,235,0.08)" stroke-width="1" stroke-dasharray="4 8"/>
+      <path d="M240 40 L240 440 M40 240 L440 240" stroke="rgba(37,99,235,0.06)" stroke-width="1"/>
+      <circle cx="240" cy="240" r="50" fill="rgba(37,99,235,0.08)" stroke="rgba(37,99,235,0.4)" stroke-width="1.5"/>
+      <text x="240" y="255" text-anchor="middle" fill="#2563eb" font-family="'Bebas Neue', sans-serif" font-size="28" letter-spacing="3">GURU</text>
+      <!-- orbiting dots -->
+      <g style="transform-origin:240px 240px; animation:spin-slow 12s linear infinite;">
+        <circle cx="240" cy="40" r="6" fill="#2563eb"/>
+      </g>
+      <g style="transform-origin:240px 240px; animation:spin-slow 18s linear infinite reverse;">
+        <circle cx="440" cy="240" r="4" fill="#60a5fa" opacity="0.8"/>
+      </g>
+      <g style="transform-origin:240px 240px; animation:spin-slow 8s linear infinite;">
+        <circle cx="240" cy="80" r="3" fill="#0ea5e9" opacity="0.9"/>
+      </g>
+      <!-- corner markers -->
+      <rect x="210" y="30" width="12" height="2" fill="rgba(37,99,235,0.5)"/>
+      <rect x="258" y="30" width="12" height="2" fill="rgba(37,99,235,0.5)"/>
+    </svg>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item"><span class="marquee-dot"></span>Shopify Development</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Amazon &amp; Flipkart</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Blinkit · Zepto · Swiggy Instamart</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>AI Product Images</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Catalogue Management</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Order &amp; Inventory Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Digital Marketing</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Shopify Development</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Amazon &amp; Flipkart</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Blinkit · Zepto · Swiggy Instamart</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>AI Product Images</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Catalogue Management</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Order &amp; Inventory Systems</div>
+    <div class="marquee-item"><span class="marquee-dot"></span>Digital Marketing</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header reveal">
+    <div>
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">END-TO-END<br/>E-COMMERCE SERVICES</h2>
+    </div>
+    <p class="services-desc">From building your store to scaling your sales across every major marketplace — we've got every piece covered.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-num">01</span>
+      <span class="service-icon">🛍️</span>
+      <div class="service-name">Shopify Website Setup</div>
+      <p class="service-desc">Custom Shopify storefront built from the ground up — stunning theme, fast performance, mobile-optimised, and conversion-ready.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">02</span>
+      <span class="service-icon">🏪</span>
+      <div class="service-name">Marketplace Setup</div>
+      <p class="service-desc">Full onboarding and listing on Myntra, Amazon, Flipkart, Meesho, Blinkit, Zepto, Swiggy Instamart, and all major platforms.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">03</span>
+      <span class="service-icon">📦</span>
+      <div class="service-name">Order & Inventory Management</div>
+      <p class="service-desc">Centralised systems to manage stock levels, track orders across channels, and eliminate fulfillment errors at scale.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">04</span>
+      <span class="service-icon">🤖</span>
+      <div class="service-name">AI Product Images</div>
+      <p class="service-desc">Professional-grade product photography using AI — high-quality, consistent visuals that boost conversions without a photo shoot budget.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">05</span>
+      <span class="service-icon">📋</span>
+      <div class="service-name">Cataloguing</div>
+      <p class="service-desc">Structured, SEO-optimised product listings with accurate categories, attributes, and descriptions across every platform.</p>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-num">06</span>
+      <span class="service-icon">📣</span>
+      <div class="service-name">Digital Marketing</div>
+      <p class="service-desc">Performance marketing across Meta, Google, and marketplace ads — driving traffic, sales, and return on ad spend.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDY -->
+<section class="case-study" id="case-study">
+  <div class="case-inner">
+    <div class="reveal">
+      <div class="case-tag">Featured Client</div>
+      <h2 class="case-brand">AANYOR</h2>
+      <a class="case-url" href="https://aanyor.co.in" target="_blank" rel="noopener">↗ aanyor.co.in</a>
+      <p class="case-body">
+        We built Aanyor's complete e-commerce ecosystem from scratch — a high-converting Shopify storefront, full marketplace presence, AI-generated product photography, and a centralised order & inventory management system powering their daily operations.
+      </p>
+      <div class="case-metrics">
+        <div class="metric-box">
+          <div class="metric-val">300<span class="metric-unit">+</span></div>
+          <div class="metric-lbl">Orders Per Day</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">5<span class="metric-unit">+</span></div>
+          <div class="metric-lbl">Platforms Active</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">100<span class="metric-unit">%</span></div>
+          <div class="metric-lbl">AI-Powered Visuals</div>
+        </div>
+      </div>
+    </div>
+    <div class="case-visual reveal">
+      <div class="case-visual-card">
+        <div class="cvc-icon">🛒</div>
+        <div>
+          <div class="cvc-title">Shopify Store Built</div>
+          <div class="cvc-sub">Custom theme, fast & mobile-ready</div>
+        </div>
+      </div>
+      <div class="case-visual-card">
+        <div class="cvc-icon">🏪</div>
+        <div>
+          <div class="cvc-title">Marketplace Setup</div>
+          <div class="cvc-sub">Amazon, Myntra, Flipkart & quick-commerce platforms</div>
+        </div>
+      </div>
+      <div class="case-visual-card">
+        <div class="cvc-icon">🤖</div>
+        <div>
+          <div class="cvc-title">AI Product Images</div>
+          <div class="cvc-sub">Studio-quality visuals, zero photo shoot</div>
+        </div>
+      </div>
+      <div class="case-visual-card">
+        <div class="cvc-icon">📦</div>
+        <div>
+          <div class="cvc-title">Order & Inventory System</div>
+          <div class="cvc-sub">250–300 orders processed daily, seamlessly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="reveal">
+    <div class="section-label">How We Work</div>
+    <h2 class="section-title">OUR PROCESS</h2>
+  </div>
+  <div class="process-steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <div class="step-name">Discovery & Strategy</div>
+      <p class="step-desc">We understand your business, goals, and target audience to build the right e-commerce strategy.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <div class="step-name">Build & Setup</div>
+      <p class="step-desc">Shopify store setup, marketplace onboarding, cataloguing, and AI image generation — all in parallel.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <div class="step-name">Systems & Automation</div>
+      <p class="step-desc">Order & inventory management configured for seamless, scalable daily operations.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <div class="step-name">Launch & Scale</div>
+      <p class="step-desc">Go live, drive traffic through marketing, and scale with ongoing optimisation and support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="reveal">
+    <div class="section-label">Why EcomGuru</div>
+    <h2 class="section-title">EXPERIENCE<br/>THAT DELIVERS</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-list">
+      <div class="why-item reveal">
+        <div class="why-icon">⚡</div>
+        <div>
+          <div class="why-title">9 Years. Zero Guesswork.</div>
+          <p class="why-body">Nearly a decade of hands-on e-commerce means we've seen every challenge — and know exactly how to solve it before it costs you.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🎯</div>
+        <div>
+          <div class="why-title">Full-Stack E-Commerce</div>
+          <p class="why-body">We cover everything — store, marketplaces, images, catalogue, operations, marketing. One team, one vision, zero coordination headaches.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">📈</div>
+        <div>
+          <div class="why-title">Results You Can Measure</div>
+          <p class="why-body">Our clients don't just get a "website." They get a revenue-generating machine. Aanyor's 300+ daily orders speaks for itself.</p>
+        </div>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-icon">🤝</div>
+        <div>
+          <div class="why-title">Long-Term Partnership</div>
+          <p class="why-body">We grow with you. Post-launch support, continuous optimisation, and a team that treats your business like their own.</p>
+        </div>
+      </div>
+    </div>
+    <div class="why-visual reveal">
+      <div class="why-big-num">9</div>
+      <div class="why-big-label">Years of E-Commerce Expertise</div>
+      <div class="why-divider"></div>
+      <p class="why-tagline">From first product listing to 300+ orders a day — we've built the systems that make it happen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <h2 class="cta-title reveal">READY TO<br/><span class="gold">GROW?</span></h2>
+  <p class="cta-sub reveal">Let's build your e-commerce presence. Reach out and we'll get started.</p>
+  <div class="cta-contacts reveal">
+    <a class="contact-pill" href="tel:8898390089"><span>📞</span> 8898390089/7666761900</a>
+    <a class="contact-pill" href="mailto:faisalsayed040@gmail.com"><span>✉️</span> faisalsayed040@gmail.com</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">Ecom<span>Guru</span></div>
+      <p class="footer-tagline">9 years of turning brands into e-commerce powerhouses. Shopify, marketplaces, AI images, cataloguing, and marketing — all under one roof.</p>
+    </div>
+    <div class="footer-links">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Shopify Setup</a></li>
+        <li><a href="#services">Marketplace Setup</a></li>
+        <li><a href="#services">Order & Inventory</a></li>
+        <li><a href="#services">AI Product Images</a></li>
+        <li><a href="#services">Cataloguing</a></li>
+        <li><a href="#services">Digital Marketing</a></li>
+      </ul>
+    </div>
+    <div class="footer-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:8898390089">📞 8898390089/7666761900</a></li>
+        <li><a href="mailto:faisalsayed040@gmail.com">✉️ faisalsayed040@gmail.com</a></li>
+
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 EcomGuru. All rights reserved.</p>
+    <div class="footer-exp">EST. 2016 · 9 Years Strong</div>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger siblings
+  document.querySelectorAll('.services-grid, .process-steps, .why-list, .case-visual').forEach(parent => {
+    [...parent.children].forEach((child, i) => {
+      child.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+</script>
+</body>
+</html>
